@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mariyam Textiles – Hyderabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #f5f0e8;
+    --cream: #faf8f4;
+    --charcoal: #1c1c1c;
+    --warm-gray: #6b6560;
+    --gold: #b8935a;
+    --gold-light: #d4aa72;
+    --line: rgba(28,28,28,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--warm-gray);
+    font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+    background: var(--cream);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: var(--sand);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; padding-right: 4rem; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gold); padding-bottom: 0.4rem;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    color: var(--warm-gray); font-size: 1rem; line-height: 1.7;
+    max-width: 420px; margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--charcoal); color: #fff;
+    padding: 0.9rem 2rem; text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold); }
+  .hero-cta-arrow { font-size: 1rem; }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem;
+  }
+  .hero-fabric-art {
+    width: 100%; max-width: 420px; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #d4aa72 0%, #b8935a 30%, #8b6914 60%, #c4973c 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-fabric-art::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 8px,
+      rgba(255,255,255,0.08) 8px,
+      rgba(255,255,255,0.08) 16px
+    );
+  }
+  .hero-fabric-art::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 8px,
+      rgba(0,0,0,0.06) 8px,
+      rgba(0,0,0,0.06) 16px
+    );
+  }
+  .hero-fabric-label {
+    position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+    background: rgba(255,255,255,0.92); padding: 1.2rem 1.5rem;
+    z-index: 2;
+  }
+  .hero-fabric-label h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400;
+  }
+  .hero-fabric-label p {
+    font-size: 0.75rem; color: var(--warm-gray); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem;
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 4rem; left: 4rem;
+    display: flex; gap: 3rem; z-index: 2;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--charcoal);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--warm-gray); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px; background: var(--line); margin: 0 4rem;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 7rem 4rem; }
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .section-body { color: var(--warm-gray); line-height: 1.8; max-width: 580px; }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-left { }
+  .about-right { }
+  .about-right p { color: var(--warm-gray); line-height: 1.9; font-size: 1rem; margin-bottom: 1.2rem; }
+  .about-details {
+    margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    border-top: 1px solid var(--line); padding-top: 2rem;
+  }
+  .detail-item .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 500; margin-bottom: 0.3rem; }
+  .detail-item .value { font-size: 0.9rem; color: var(--charcoal); font-weight: 400; }
+
+  /* PRODUCTS */
+  .products { background: var(--sand); }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .product-card {
+    background: var(--cream); position: relative; overflow: hidden;
+    cursor: pointer; transition: transform 0.3s;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-visual {
+    aspect-ratio: 1; position: relative; overflow: hidden;
+  }
+  .product-swatch {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* swatch patterns */
+  .sw-1 { background: linear-gradient(135deg, #c41e3a 0%, #8b0000 50%, #dc143c 100%); }
+  .sw-1::before { content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 6px, rgba(255,255,255,0.06) 6px, rgba(255,255,255,0.06) 12px); }
+  .sw-2 { background: linear-gradient(135deg, #1a5276 0%, #154360 50%, #2471a3 100%); }
+  .sw-2::before { content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.05) 5px, rgba(255,255,255,0.05) 10px); }
+  .sw-3 { background: linear-gradient(135deg, #d4aa72 0%, #b8935a 50%, #8b6914 100%); }
+  .sw-3::before { content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 7px, rgba(0,0,0,0.08) 7px, rgba(0,0,0,0.08) 14px); }
+  .sw-4 { background: linear-gradient(135deg, #1e8449 0%, #145a32 50%, #27ae60 100%); }
+  .sw-4::before { content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(255,255,255,0.05) 8px, rgba(255,255,255,0.05) 16px); }
+  .sw-5 { background: linear-gradient(135deg, #6c3483 0%, #512e5f 50%, #8e44ad 100%); }
+  .sw-5::before { content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, transparent, transparent 6px, rgba(255,255,255,0.06) 6px, rgba(255,255,255,0.06) 12px); }
+  .sw-6 { background: linear-gradient(135deg, #e8d5b0 0%, #d4b896 50%, #c4a070 100%); }
+  .sw-6::before { content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(0,0,0,0.07) 4px, rgba(0,0,0,0.07) 8px); }
+
+  .product-overlay {
+    position: absolute; inset: 0; background: rgba(28,28,28,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-overlay span {
+    color: #fff; font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; border: 1px solid rgba(255,255,255,0.6); padding: 0.5rem 1.2rem;
+  }
+  .product-info { padding: 1.2rem 1.5rem; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .product-desc { font-size: 0.8rem; color: var(--warm-gray); }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+  .contact-form { }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid var(--line); background: var(--sand);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    color: var(--charcoal); outline: none; transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit {
+    background: var(--charcoal); color: #fff;
+    border: none; padding: 0.9rem 2rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+    transition: background 0.2s; width: 100%; margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--gold); }
+
+  .contact-info { }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .contact-info p { color: var(--warm-gray); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-detail { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+  .contact-icon {
+    width: 40px; height: 40px; background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; color: var(--gold);
+  }
+  .contact-detail-text .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); font-weight: 500; margin-bottom: 0.2rem; }
+  .contact-detail-text .value { font-size: 0.9rem; color: var(--charcoal); }
+
+  /* MAP */
+  .map-section { background: var(--sand); padding: 0; }
+  .map-wrapper {
+    position: relative; height: 380px; overflow: hidden;
+  }
+  .map-wrapper iframe {
+    width: 100%; height: 100%; border: none; filter: grayscale(30%);
+  }
+  .map-overlay {
+    position: absolute; top: 2rem; left: 4rem;
+    background: var(--cream); padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold); box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  }
+  .map-overlay h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.4rem; }
+  .map-overlay p { font-size: 0.8rem; color: var(--warm-gray); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.7);
+    padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
+    color: #fff; letter-spacing: 0.06em;
+  }
+  .footer-logo span { color: var(--gold-light); }
+  .footer-meta { font-size: 0.78rem; letter-spacing: 0.06em; text-align: right; }
+  .footer-meta p { margin-bottom: 0.3rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * {
+    opacity: 0; animation: fadeUp 0.7s forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero h1     { animation-delay: 0.25s; }
+  .hero-sub    { animation-delay: 0.4s; }
+  .hero-cta    { animation-delay: 0.55s; }
+  .hero-visual { opacity: 0; animation: fadeUp 0.8s 0.5s forwards; }
+  .hero-stats  { opacity: 0; animation: fadeUp 0.7s 0.7s forwards; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 12rem; text-align: center; }
+    .hero::after { display: none; }
+    .hero-text { padding-right: 0; }
+    .hero-sub { margin: 0 auto 2.5rem; }
+    .hero-visual { max-width: 300px; margin: 2rem auto 0; }
+    .hero-stats { left: 1.5rem; bottom: 2rem; gap: 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    section { padding: 4rem 1.5rem; }
+    .section-divider { margin: 0 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+    .footer-meta { text-align: center; }
+    .map-overlay { left: 1.5rem; right: 1.5rem; top: 1rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mariyam <span>Textiles</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Est. 2022 · Hyderabad</div>
+    <h1>Crafted Fabrics,<br><em>Timeless</em><br>Elegance</h1>
+    <p class="hero-sub">Mariyam Textiles brings you the finest textile collections — from rich silks to everyday cottons — straight from the heart of Pathergatti, Hyderabad.</p>
+    <a href="#products" class="hero-cta">Explore Collection <span class="hero-cta-arrow">→</span></a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-fabric-art">
+      <div class="hero-fabric-label">
+        <h3>Premium Textiles</h3>
+        <p>Retail &amp; Trading · Madina, Hyderabad</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Years of Trust</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Dedicated Staff</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100s</div>
+      <div class="stat-label">Fabric Varieties</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A Legacy Built on Quality &amp; Trust</h2>
+    </div>
+    <div class="about-right">
+      <p>Mariyam Textiles was founded in February 2022 by Shaik Sami Ullah with a vision to bring premium-quality fabrics to the people of Hyderabad at honest prices. Located in the iconic Pathergatti area of Madina, we have quickly grown into a trusted name in the local textile community.</p>
+      <p>Our store offers a curated selection of sarees, dress materials, suit fabrics, and home textiles — sourced from skilled weavers across India. We pride ourselves on personal service, quality assurance, and a genuine passion for fabric.</p>
+      <div class="about-details">
+        <div class="detail-item">
+          <div class="label">Registration</div>
+          <div class="value">Telangana Shops &amp; Establishments Act</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Reg. Number</div>
+          <div class="value">SEA/HYD/ALO/09/1266672/2022</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Established</div>
+          <div class="value">10 February 2022</div>
+        </div>
+        <div class="detail-item">
+          <div class="label">Business Type</div>
+          <div class="value">Textile Retail &amp; Trading</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">Our Collection</div>
+      <h2 class="section-title">Fabrics for Every Occasion</h2>
+    </div>
+    <p class="section-body" style="max-width:320px; font-size:0.9rem;">From daily wear to festive celebrations, we carry fabrics for every need and budget.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-swatch sw-1"></div>
+        <div class="product-overlay"><span>View Details</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Bridal Sarees</div>
+        <div class="product-desc">Rich silk weaves in timeless reds and deep hues</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-swatch sw-2"></div>
+        <div class="product-overlay"><span>View Details</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Suit Fabrics</div>
+        <div class="product-desc">Premium cotton &amp; blended suits for all occasions</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-swatch sw-3"></div>
+        <div class="product-overlay"><span>View Details</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Brocade &amp; Banarasi</div>
+        <div class="product-desc">Handwoven gold-threaded heritage textiles</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-swatch sw-4"></div>
+        <div class="product-overlay"><span>View Details</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Lawn &amp; Chiffon</div>
+        <div class="product-desc">Light, breezy fabrics perfect for everyday wear</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-swatch sw-5"></div>
+        <div class="product-overlay"><span>View Details</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Designer Dress Material</div>
+        <div class="product-desc">Curated prints &amp; embroidered fabrics for the modern wardrobe</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-visual">
+        <div class="product-swatch sw-6"></div>
+        <div class="product-overlay"><span>View Details</span></div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Home Textiles</div>
+        <div class="product-desc">Curtains, cushion covers &amp; upholstery fabrics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-form">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">We'd Love to Hear From You</h2>
+      <br>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Fatima" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Khan" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98XXX XXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Enquiry Type</label>
+        <select>
+          <option>Fabric Availability</option>
+          <option>Bulk Order</option>
+          <option>Pricing</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what fabric or design you're looking for..."></textarea>
+      </div>
+      <button class="btn-submit">Send Enquiry →</button>
+    </div>
+
+    <div class="contact-info">
+      <h3>Visit Our Store or<br>Reach Out Directly</h3>
+      <p>We are open 7 days a week and happy to assist you in finding the perfect fabric for your needs. Walk in or call ahead!</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <div class="label">Address</div>
+          <div class="value">22-7-268/3/05/22, Pathergatti, Sahara Complex,<br>Madina, Hyderabad – 500002</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <div class="label">Phone</div>
+          <div class="value">+91-6281984550</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <div class="label">Email</div>
+          <div class="value">shaiksamiullah358@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-text">
+          <div class="label">Store Hours</div>
+          <div class="value">Monday – Sunday: 10:00 AM – 9:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section" id="location">
+  <div class="map-wrapper">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.0987!2d78.4732!3d17.3609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb97e1b3e06b1f%3A0x5b18b0c7b2b7a1e!2sPathergatti%2C+Hyderabad%2C+Telangana!5e0!3m2!1sen!2sin!4v1600000000000"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+    <div class="map-overlay">
+      <h4>Mariyam Textiles</h4>
+      <p>Pathergatti, Sahara Complex<br>Madina, Hyderabad – 500002</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Mariyam <span>Textiles</span></div>
+    <div style="font-size:0.75rem; margin-top:0.4rem; color:rgba(255,255,255,0.45);">Textile Retail &amp; Trading · Hyderabad</div>
+  </div>
+  <div class="footer-meta">
+    <p>© 2026 Mariyam Textiles. All rights reserved.</p>
+    <p>Proprietor: Shaik Sami Ullah</p>
+    <p>Reg. No: SEA/HYD/ALO/09/1266672/2022</p>
+  </div>
+</footer>
+
+</body>
+</html>
